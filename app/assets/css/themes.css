@@ -1,0 +1,343 @@
+/* Two more desktops from the same years. main.css is Windows XP; here each system gets its own
+   window buttons, toolbar, path, tabs, dropdowns, buttons, scrollbars and guide layout. */
+
+/* ══ Mac OS X "Aqua" (2001) ══ */
+
+[data-theme='mac'] {
+  --face: repeating-linear-gradient(#fff 0 2px, #f0f0f0 2px 4px);
+  --desk: #2f5fb0;
+  --wallpaper: url('/wallpapers/mac.webp');
+  --line: #b4b4b4;
+  --frame: #8e8e8e;
+  --frame-width: 1px;
+  --select: #2f6ccf;
+  --font: 'Lucida Grande', 'Lucida Sans Unicode', 'Lucida Sans', Geneva, Verdana, sans-serif;
+  --mono: Monaco, Menlo, 'Lucida Console', monospace;
+  --title-bg: linear-gradient(rgb(255 255 255 / .7), transparent 40%, rgb(0 0 0 / .1)), repeating-linear-gradient(#fff 0 2px, #ececec 2px 4px);
+  --title-text: #111;
+  --title-shadow: 0 1px #fff;
+  --title-font: var(--font);
+  --btn-bg: linear-gradient(#fff, #f1f1f1 45%, #d9d9d9 50%, #f4f4f4 85%, #fff);
+  --btn-line: #7d7d7d;
+  --btn-radius: 99px;
+  --btn-hover: 0 1px 2px rgb(0 0 0 / .4);
+  --btn-default: 0 1px 2px rgb(0 0 0 / .35);
+  --side-bg: #e4eaf2;
+  --box-text: #1b3f75;
+  --shade: rgb(40 50 65 / .4);
+  --thanks-bg: linear-gradient(#8fbdf0, #4a87d8 48%, #2566bd 52%, #3f82d3);
+  --grip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M1 12L12 1M5 12l7-7M9 12l3-3' stroke='%238a8a8a'/%3E%3C/svg%3E");
+}
+[data-theme='mac'] .app { box-shadow: 0 12px 34px rgb(0 0 0 / .55); }
+
+/* Title: centered text, round close button on the left */
+[data-theme='mac'] .title-bar { height: 28px; border-bottom: 1px solid #a5a5a5; }
+[data-theme='mac'] .title-bar :is(h1, h2) { text-align: center; font-size: 14px; font-weight: normal; }
+/* The icon sits next to the title, like a Finder window */
+[data-theme='mac'] .app > .title-bar { justify-content: center; }
+[data-theme='mac'] .app > .title-bar h1 { flex: none; }
+[data-theme='mac'] .title-close {
+  width: 14px; height: 14px; border: 1px solid var(--edge); border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 12%, #fff 0 18%, transparent 45%), radial-gradient(circle at 50% 90%, var(--glow), var(--gel) 60%);
+}
+[data-theme='mac'] .title-close { --edge: #8a1f18; --gel: #ee4b40; --glow: #ffb1a8; }
+[data-theme='mac'] .title-bar .title-close { order: -1; }
+[data-theme='mac'] .title-close { padding: 0; text-align: center; color: transparent; text-shadow: none; font-size: 12px; line-height: 11px; }
+[data-theme='mac'] .title-close:is(:hover, :focus-visible) { color: #4d0803; filter: none; }
+[data-theme='mac'] .dialog .title-bar { padding-right: 27px; }
+
+/* Toolbar, as in the first Finder: big centered icons, names below, a dotted divider before Help.
+   The current one gets a flat grey shade over the full height, like the tabs of a preferences window. */
+[data-theme='mac'] .toolbar { justify-content: center; gap: 0; padding: 0 8px; border-bottom-color: #8e8e8e; }
+[data-theme='mac'] .toolbar button { flex-direction: column; gap: 4px; padding: 7px 14px 6px; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: 13px; }
+[data-theme='mac'] .toolbar .icon { width: 38px; height: 38px; }
+[data-theme='mac'] .toolbar button:active .icon { filter: brightness(.6); }
+[data-theme='mac'] .toolbar button[aria-pressed='true'] { background: rgb(0 0 0 / .13); box-shadow: inset 1px 0 rgb(0 0 0 / .16), inset -1px 0 rgb(0 0 0 / .16); }
+[data-theme='mac'] .toolbar button[aria-pressed='true'] small { color: #444; }
+[data-theme='mac'] .toolbar .toolbar-help { position: relative; margin-left: 9px; }
+[data-theme='mac'] .toolbar .toolbar-help::before { content: ''; position: absolute; left: -5px; top: 6px; bottom: 6px; border-left: 2px dotted #8a8a8a; }
+
+/* That Finder had no path row. The toolbar and the network list already show where you are. */
+[data-theme='mac'] .address { display: none; }
+
+/* Buttons and dropdowns: gel */
+[data-theme='mac'] .btn { border-color: #8b8b8b #7d7d7d #6b6b6b; padding-inline: 13px; box-shadow: 0 1px 1px rgb(0 0 0 / .25); }
+[data-theme='mac'] .cell-get .btn { padding-inline: 4px; }
+[data-theme='mac'] .btn:active:not(:disabled) { background: linear-gradient(#e2f0ff, #9cc8f7 45%, #5a9fec 50%, #8fc5fb 85%, #c9e6ff); border-color: #2c5d9e; }
+[data-theme='mac'] .btn-default { background: linear-gradient(#e2f0ff, #9cc8f7 45%, #5a9fec 50%, #8fc5fb 85%, #c9e6ff); border-color: #2c5d9e; animation: aqua-pulse 1.4s ease-in-out infinite alternate; }
+@keyframes aqua-pulse { to { filter: saturate(1.6) brightness(.93); } }
+@media (prefers-reduced-motion: reduce) { [data-theme='mac'] .btn-default { animation: none; } }
+[data-theme='mac'] select { border: 1px solid #7d7d7d; border-radius: 6px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='30'%3E%3Crect width='20' height='30' rx='0' fill='%236aaaf0'/%3E%3Crect width='20' height='15' fill='%23b5d8fb'/%3E%3Cpath d='M6.0 13.0l4-5 4 5zM6.0 17.0l4 5 4-5z' fill='%2310294a'/%3E%3C/svg%3E") right center / 20px 100% no-repeat, linear-gradient(#fff, #f1f1f1 45%, #d9d9d9 50%, #f4f4f4 85%, #fff); box-shadow: 0 1px 1px rgb(0 0 0 / .25); }
+
+/* Sidebar: a source list */
+[data-theme='mac'] .side-box { background: none; border: 0; }
+[data-theme='mac'] .side-intro { background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .4); }
+[data-theme='mac'] .side-networks { background: #fff; border: 1px solid #a9b2bd; }
+[data-theme='mac'] .side-networks h2 { font-size: 12px; font-weight: normal; color: #000; text-align: center; padding: 2px; background: linear-gradient(#fff, #f1f1f1 45%, #d9d9d9 50%, #f4f4f4 85%, #fff); border-bottom: 1px solid #a9b2bd; }
+[data-theme='mac'] .side-networks ul { padding: 0; }
+[data-theme='mac'] .side-box li button { padding: 5px 9px; border: 0; color: #000; }
+[data-theme='mac'] .side-box li button[aria-pressed='true'] { background: linear-gradient(#5c9bea, #2a63c4); color: #fff; }
+[data-theme='mac'] .side-box li button[aria-pressed='true'] small { color: #fff; }
+
+/* Lists: gel headers and stripes */
+[data-theme='mac'] .list-head { background: linear-gradient(#fff, #f1f1f1 45%, #d9d9d9 50%, #f4f4f4 85%, #fff); border-bottom-color: #9a9a9a; }
+[data-theme='mac'] .list-head span + span::before { top: -3px; bottom: -3px; border-left-color: #a6a6a6; }
+[data-theme='mac'] .row { border-bottom: 0; }
+[data-theme='mac'] .row:nth-child(even):not(.selected, :hover) { background: #edf3fe; }
+
+/* Tabs: one centered pill, on the edge of the box */
+[data-theme='mac'] .tabs { justify-content: center; gap: 0; padding: 6px 8px 0; margin-bottom: -11px; position: relative; z-index: 1; }
+[data-theme='mac'] .tabs [role='tab'] { min-height: 0; padding: 2px 18px; border: 1px solid #7d7d7d; background: linear-gradient(#fff, #f1f1f1 45%, #d9d9d9 50%, #f4f4f4 85%, #fff); border-radius: 0 99px 99px 0; margin: 0; }
+[data-theme='mac'] .tabs [role='tab']:first-child { border-radius: 99px 0 0 99px; border-right: 0; }
+[data-theme='mac'] .tabs [aria-selected='true'] { background: linear-gradient(#e2f0ff, #9cc8f7 45%, #5a9fec 50%, #8fc5fb 85%, #c9e6ff); border-color: #2c5d9e; }
+[data-theme='mac'] .details-body { margin: 0 8px 8px; padding-top: 17px; border: 1px solid #a9a9a9; background: rgb(255 255 255 / .75); height: 156px; }
+
+[data-theme='mac'] .status > :is(span, label) { border: 0; }
+
+/* Guides: the Mac installer, with dots for steps and the text in its own box */
+[data-theme='mac'] .wizard-main { background: none; }
+[data-theme='mac'] .wizard-side { background: none; padding: 16px 8px; }
+[data-theme='mac'] .wizard-side li button { align-items: baseline; gap: 9px; }
+[data-theme='mac'] .wizard-side li button::before { content: ''; flex: none; width: 9px; height: 9px; border-radius: 50%; background: #b9b9b9; box-shadow: inset 0 1px 1px rgb(0 0 0 / .4); }
+[data-theme='mac'] .wizard-side li button[aria-current] { background: none; }
+[data-theme='mac'] .wizard-side li button[aria-current]::before { background: radial-gradient(circle at 50% 20%, #fff, #3f87e0 60%); }
+[data-theme='mac'] .wizard-page { margin: 14px 14px 0 0; border: 1px solid #a9a9a9; background: #fff; }
+[data-theme='mac'] .wizard-buttons { border: 0; }
+
+/* ══ GNOME 2 with its own Clearlooks look (2005) ══ */
+
+[data-theme='linux'] {
+  --face: #edeceb;
+  --desk: #1f3f6b;
+  --wallpaper: url('/wallpapers/linux.svg'); /* Space Fun, Debian 6 */
+  --line: #b8b8b5;
+  --frame: #6d6d6a;
+  --frame-width: 1px;
+  --radius: 6px;
+  --select: #4a76ae;
+  --link: #204a87;
+  --font: 'Bitstream Vera Sans', 'DejaVu Sans', Verdana, Geneva, sans-serif;
+  --mono: 'Bitstream Vera Sans Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace;
+  --title-bg: linear-gradient(#a9c5e8, #7fa5d6 12%, #5f8ac2 80%, #547fb8);
+  --title-shadow: 0 1px 1px #2b4a75;
+  --title-font: var(--font);
+  --btn-bg: linear-gradient(#fff, #f2f2f1 55%, #dededc);
+  --btn-line: #8c8c89;
+  --btn-radius: 3px;
+  --btn-hover: inset 0 0 0 1px #fff, inset 0 0 0 20px rgb(255 255 255 / .45);
+  --btn-default: inset 0 0 0 1px #fff, 0 0 0 1px #2e3436;
+  --side-bg: #edeceb;
+  --box-text: #1a1a1a;
+  --shade: rgb(30 35 40 / .45);
+  --thanks-bg: linear-gradient(#6a95ce, #4672ab);
+  --tab-accent: #86abd9;
+  --grip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M9 1h2v2H9zM5 5h2v2H5zM9 5h2v2H9zM1 9h2v2H1zM5 9h2v2H5zM9 9h2v2H9z' fill='%23b0b0ad'/%3E%3C/svg%3E");
+}
+[data-theme='linux'] body { font-size: 12.500px; }
+
+/* Title: centered bold text, small close button on the right */
+[data-theme='linux'] .title-bar { height: 26px; }
+[data-theme='linux'] .title-bar :is(h1, h2) { text-align: center; font-size: 13px; }
+[data-theme='linux'] .title-close { width: 18px; height: 18px; border: 1px solid #3b6197; border-radius: 4px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .3); }
+[data-theme='linux'] .title-close { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M4.5 4.5l7 7M11.5 4.5l-7 7' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center no-repeat, linear-gradient(#86abd9, #5580ba); }
+[data-theme='linux'] .title-close { color: transparent; text-shadow: none; }
+
+/* Toolbar: text below the icons, pushed-in toggle */
+[data-theme='linux'] .toolbar { gap: 2px; padding: 3px 5px; background: linear-gradient(#fdfdfd, #e2e2e2); }
+[data-theme='linux'] .toolbar button { flex-direction: column; gap: 2px; padding: 4px 12px 3px; border-radius: 4px; font-size: 12px; }
+[data-theme='linux'] .toolbar button:hover { border-color: #b8b8b5; background: linear-gradient(#ffffff, #e9e9e7); }
+[data-theme='linux'] .toolbar button[aria-pressed='true'] { border-color: #8c8c89; background: #d3d3d0; box-shadow: inset 0 2px 3px rgb(0 0 0 / .2); }
+
+/* Path: separate buttons, with the current folder pushed in */
+[data-theme='linux'] .address { border-bottom: 0; padding: 5px 8px 6px; }
+[data-theme='linux'] .address-box { gap: 5px; border: 0; background: none; padding: 0; }
+[data-theme='linux'] .address-box .icon { display: none; }
+[data-theme='linux'] .address-box > :is(button, span) { display: flex; align-items: center; gap: 5px; padding: 3px 9px; border: 1px solid #8c8c89; border-radius: 3px; background: var(--btn-bg); box-shadow: inset 0 1px #fff; }
+[data-theme='linux'] .address-box > button:hover { background: #fff; text-decoration: none; }
+[data-theme='linux'] .address-box > :last-child { background: #d3d3d0; font-weight: bold; box-shadow: inset 0 1px 3px rgb(0 0 0 / .25); }
+[data-theme='linux'] .address-box > :last-child::before { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M1.500 13.500v-11h5l1 2h7v9z' fill='%238f917f' stroke='%2362645a'/%3E%3Cpath d='M1.500 6.500h13v7h-13z' fill='%23c9cbb9' stroke='%2362645a'/%3E%3C/svg%3E"); height: 16px; }
+
+[data-theme='linux'] select { border: 1px solid #8c8c89; border-radius: 3px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='30'%3E%3Cpath d='M.5 5v20' stroke='%23b8b8b5'/%3E%3Cpath d='M1.5 5v20' stroke='%23fff'/%3E%3Cpath d='M8 13l3.500-3.500L15 13M8 17l3.500 3.500L15 17' fill='none' stroke='%231a1a1a' stroke-width='1.600'/%3E%3C/svg%3E") right center no-repeat, var(--btn-bg); }
+
+/* Buttons: light top edge, pushed in when pressed, embossed text when disabled, stock icons */
+[data-theme='linux'] .btn { box-shadow: inset 0 1px #fff, inset 1px 0 rgb(255 255 255 / .6); }
+[data-theme='linux'] .btn:hover:not(:disabled) { background: linear-gradient(#fff, #f5f5f4 70%, #ececea); }
+[data-theme='linux'] .btn-default { border-color: #2e3436; box-shadow: var(--btn-default); }
+[data-theme='linux'] .btn:active:not(:disabled) { background: #cfcfcd; box-shadow: inset 0 2px 3px rgb(0 0 0 / .28); }
+[data-theme='linux'] .btn:disabled { color: #9a9a97; border-color: #c4c4c1; text-shadow: 1px 1px #fff; background: #ebebe9; }
+[data-theme='linux'] .cmd .btn::before { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M2.5 1.500h7v9h-7z' fill='%23fff' stroke='%23555753'/%3E%3Cpath d='M6.500 5.500h7v9h-7z' fill='%23fff' stroke='%23555753'/%3E%3Cpath d='M8 8h4M8 10h4M8 12h3' stroke='%23a3a3a0'/%3E%3C/svg%3E"); height: 16px; }
+[data-theme='linux'] .wizard-buttons .btn-default:not(.next)::before { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M3.500 3.500l9 9M12.500 3.500l-9 9' stroke='%237a1010' stroke-width='4.500' stroke-linecap='round'/%3E%3Cpath d='M3.500 3.500l9 9M12.500 3.500l-9 9' stroke='%23e0452f' stroke-width='2.500' stroke-linecap='round'/%3E%3C/svg%3E"); height: 16px; }
+
+/* Sidebar: bold headings without boxes, and a sunken list */
+[data-theme='linux'] .side-box { background: none; border: 0; }
+[data-theme='linux'] .side-intro img { border: 1px solid #8c8c89; }
+[data-theme='linux'] .side-intro p { padding-inline: 0; }
+[data-theme='linux'] .side-networks h2 { background: none; padding: 0 0 5px; }
+[data-theme='linux'] .side-networks ul { padding: 0; background: #fff; border: 1px solid #8c8c89; box-shadow: inset 1px 1px 2px rgb(0 0 0 / .2); }
+[data-theme='linux'] .side-box li button { padding: 5px 7px; border: 0; }
+[data-theme='linux'] .side-box li button[aria-pressed='true'] { background: var(--select); color: #fff; }
+[data-theme='linux'] .side-box li button[aria-pressed='true'] small { color: #fff; }
+
+/* Lists: raised column headers */
+[data-theme='linux'] .list-head { height: 26px; background: linear-gradient(#ffffff, #dcdcda); border-bottom-color: #8c8c89; }
+[data-theme='linux'] .list-head span + span::before { top: -5px; bottom: -4px; border-left-color: #a3a3a0; }
+[data-theme='linux'] .row:hover:not(.selected) { background: #f2f6fb; }
+
+/* Tabs: a GTK notebook */
+[data-theme='linux'] .tabs { gap: 0; padding: 6px 8px 0; }
+[data-theme='linux'] .tabs [role='tab'] { padding: 4px 14px; border-color: #8c8c89; border-radius: 4px 4px 0 0; background: #dcdcda; margin-right: -1px; }
+[data-theme='linux'] .tabs [aria-selected='true'] { background: #f7f7f6; padding-block: 3px 6px; }
+[data-theme='linux'] .details-body { margin: 0 8px 8px; border: 1px solid #8c8c89; background: #f7f7f6; height: 146px; }
+
+/* Guides: a GNOME assistant, with a colour banner over each page */
+[data-theme='linux'] .wizard-side { background: #fff; border-right: 1px solid #b8b8b5; padding: 10px 0; }
+[data-theme='linux'] .wizard-side li button { padding: 5px 12px; }
+[data-theme='linux'] .wizard-side li button[aria-current] { background: var(--select); color: #fff; }
+[data-theme='linux'] .wizard-page { display: flex; flex-direction: column; background: #f7f7f6; }
+[data-theme='linux'] .wizard-page > * { flex: none; }
+[data-theme='linux'] .wizard-page h3 { order: -1; margin: -16px -20px 14px; padding: 12px 20px; color: #fff; font: bold 17px var(--font); background: var(--thanks-bg); }
+[data-theme='linux'] .wizard-buttons .btn { min-height: 30px; }
+[data-theme='linux'] .wizard-buttons .back::before { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M9 2v4h6v4H9v4L2 8z' fill='%235c8fd0' stroke='%23204a87'/%3E%3C/svg%3E"); height: 16px; }
+[data-theme='linux'] .wizard-buttons .next::before { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M7 2v4H1v4h6v4l7-6z' fill='%235c8fd0' stroke='%23204a87'/%3E%3C/svg%3E"); height: 16px; }
+[data-theme='linux'] .wizard-buttons .btn:disabled::before { opacity: .35; }
+
+/* ══ Everything else in the window ══ */
+
+[data-theme='mac'] :focus-visible { outline: 3px solid rgb(80 150 235 / .65); outline-offset: 0; box-shadow: none; }
+[data-theme='linux'] :focus-visible { outline: 1px dotted #1a1a1a; outline-offset: -3px; box-shadow: none; }
+[data-theme]:not([data-theme='xp']) .btn .icon { width: 13px; height: 13px; }
+
+/* Donation: a Stickies note, and a GNOME message box */
+[data-theme='mac'] .info-bar { background: linear-gradient(#f3e86f 0 4px, #fdf6a4 4px); border-block: 1px solid #c9bb52; padding-top: 8px; }
+[data-theme='mac'] .info-bar > button { width: 16px; height: 16px; border: 1px solid #8f8534; border-radius: 50%; font-size: 12px; line-height: 12px; padding: 0; background: linear-gradient(#fff, #e6db7a); }
+[data-theme='linux'] .info-bar { margin: 6px 8px; border: 1px solid #c4a000; border-radius: 4px; background: #fff8d6; }
+[data-theme='linux'] .info-bar > button { width: 22px; height: 22px; font-size: 15px; border: 1px solid #8c8c89; border-radius: 4px; background: var(--btn-bg); }
+
+/* Supporters: the iTunes display, and a GTK progress-style banner */
+[data-theme='mac'] .supporters { margin: 7px 90px; padding: 5px 12px; border: 1px solid #8b9270; border-radius: 9px; color: #2c331b; background: linear-gradient(#d3d9b8, #eef2dc 55%, #e2e8c9); box-shadow: inset 0 2px 4px rgb(0 0 0 / .3), 0 1px #fff; font-size: 13px; }
+[data-theme='mac'] .supporters .icon { width: 18px; height: 18px; }
+[data-theme='mac'] .supporters h2 { font-size: 13px; color: #2c331b; }
+[data-theme='mac'] .supporters a { font-size: 13px; color: #1c2f6b; }
+[data-theme='mac'] .supporters a:hover { color: #000; }
+[data-theme='linux'] .supporters :is(h2, a) { color: #ffe97a; }
+[data-theme='linux'] .supporters a:hover { color: #fff; }
+[data-theme='linux'] .supporters { margin: 0 8px 6px; border: 1px solid #355d92; border-radius: 4px; box-shadow: inset 0 1px rgb(255 255 255 / .3); padding: 6px 10px; }
+
+/* Type bar */
+[data-theme='mac'] .type-head { background: linear-gradient(#fff, var(--band)); }
+[data-theme='linux'] .type-head { margin: 0; background: var(--band); box-shadow: inset 0 1px #fff; }
+[data-theme='linux'] .content { background: none; }
+[data-theme='linux'] :is(.type-head, .list) { border: 1px solid #8c8c89; }
+[data-theme='linux'] .type-head { border-bottom-color: var(--band-line); }
+[data-theme='linux'] .list { border-top: 0; background: #fff; }
+[data-theme='linux'] .details { border-top: 0; background: none; }
+
+/* Selected line */
+[data-theme='mac'] .row.selected { outline: 0; background: linear-gradient(#5291e6, #2a63c4); box-shadow: inset 0 1px #3f78cc, inset 0 -1px #1d4fa3; }
+[data-theme='linux'] .row.selected { outline: 1px dotted #dbe8f8; outline-offset: -2px; background: linear-gradient(#5f8bc5, #4672ab); }
+[data-theme='linux'] .side-box li button[aria-pressed='true'],
+[data-theme='linux'] .wizard-side li button[aria-current] { background: linear-gradient(#5f8bc5, #4672ab); }
+[data-theme='mac'] .row:hover:not(.selected) { background: #fff; }
+[data-theme='linux'] .row:hover:not(.selected) { background: #fff; }
+[data-theme='linux'] .row { border-bottom-color: #edeceb; }
+
+/* Open dropdown */
+[data-theme='mac'] ::picker(select) { padding: 4px 0; border: 1px solid #a9a9a9; border-radius: 6px; background: rgb(255 255 255 / .95); box-shadow: 0 6px 16px rgb(0 0 0 / .4); }
+[data-theme='mac'] option { padding: 2px 18px; }
+[data-theme='mac'] option:is(:hover, :focus-visible) { background: linear-gradient(#5291e6, #2a63c4); }
+[data-theme='linux'] ::picker(select) { padding: 2px; border: 1px solid #8c8c89; background: #f7f7f6; box-shadow: none; }
+[data-theme='linux'] option { padding: 4px 9px; }
+[data-theme='linux'] option:is(:hover, :focus-visible) { background: linear-gradient(#5f8bc5, #4672ab); }
+
+/* Commands: Terminal.app is black on white, GNOME Terminal is black on light yellow */
+[data-theme='mac'] .cmd { color: #000; background: #fff; border: 1px solid #8e8e8e; box-shadow: inset 0 1px 3px rgb(0 0 0 / .25); }
+[data-theme='linux'] .cmd { color: #000; background: #ffffdd; border: 1px solid #8c8c89; }
+[data-theme]:not([data-theme='xp']) .cmd pre span { color: #666; }
+[data-theme='mac'] .wizard-page .out { background: #f3f6fa; border-color: #c3ccd6; }
+[data-theme='linux'] .wizard-page .out { background: #fff; border-color: #c0c0bd; }
+[data-theme='mac'] .wizard-page code { background: #e8eef6; }
+
+/* Help window */
+[data-theme='mac'] .help { margin: 14px; padding: 0; border: 1px solid #a9a9a9; }
+[data-theme='mac'] .help h2 { margin: 0; padding: 3px 10px; font-size: 12px; font-weight: normal; color: #000; background: linear-gradient(#fff, #f1f1f1 45%, #d9d9d9 50%, #f4f4f4 85%, #fff); border-block: 1px solid #a9a9a9; }
+[data-theme='mac'] .help section:first-child h2 { border-top: 0; }
+[data-theme='mac'] .help section + section { margin: 0; }
+[data-theme='mac'] .help li button { border: 0; border-radius: 0; }
+[data-theme='mac'] .help li:nth-child(even) button { background: #edf3fe; }
+[data-theme='mac'] .help li button:hover { background: linear-gradient(#5291e6, #2a63c4); color: #fff; }
+[data-theme='mac'] .help li button:hover b { color: #fff; text-decoration: none; }
+[data-theme='linux'] .help { background: #fff; margin: 8px; border: 1px solid #8c8c89; box-shadow: inset 1px 1px 2px rgb(0 0 0 / .2); }
+[data-theme='linux'] .help h2 { color: #204a87; border-bottom: 2px solid #86abd9; }
+[data-theme='linux'] .help li button:hover { background: #eaf1fa; border-color: #86abd9; }
+
+/* Footer: small centered info, and sunken GTK status boxes */
+[data-theme='mac'] .status { align-items: center; font-size: 11px; color: #333; }
+[data-theme='mac'] .status .theme { order: -1; }
+[data-theme='mac'] .status > span:first-child { margin-left: auto; }
+[data-theme='linux'] .status { align-items: center; gap: 4px; padding: 3px 0 3px 5px; border-top: 0; }
+[data-theme='linux'] .status > span { border: 0; }
+[data-theme='linux'] .status .theme { border: 0; }
+
+/* ══ Scrollbars ══ */
+
+@supports not selector(::-webkit-scrollbar) {
+  [data-theme='mac'] * { scrollbar-color: #5b9be6 #ececec; }
+  [data-theme='linux'] * { scrollbar-color: #86abd9 #dcdcda; }
+}
+
+@media (pointer: fine) {
+  /* Aqua keeps both arrows together at the bottom */
+  [data-theme='mac'] ::-webkit-scrollbar { width: 16px; }
+  [data-theme='mac'] ::-webkit-scrollbar-track { background: linear-gradient(90deg, #cfcfcf, #f7f7f7 40%, #fff); box-shadow: inset 1px 0 #a9a9a9; }
+  [data-theme='mac'] ::-webkit-scrollbar-thumb:vertical {
+    border: 1px solid #2c5d9e; border-radius: 9px; box-shadow: none;
+    background: repeating-linear-gradient(rgb(255 255 255 / .22) 0 3px, transparent 3px 7px), linear-gradient(90deg, #3f82d6, #c4e2ff 35%, #5a9ee9 60%, #93c9fc);
+  }
+  [data-theme='mac'] ::-webkit-scrollbar-button { width: 16px; height: 17px; border: 1px solid #a9a9a9; border-radius: 0; box-shadow: none; background-color: #f0f0f0; }
+  [data-theme='mac'] ::-webkit-scrollbar-button:vertical:start:decrement { display: none; }
+  [data-theme='mac'] ::-webkit-scrollbar-button:vertical:end:decrement { display: block; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17'%3E%3Cpath d='M4.5 10.5l4-5 4 5z' fill='%23333'/%3E%3C/svg%3E"); }
+  [data-theme='mac'] ::-webkit-scrollbar-button:vertical:end:increment { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17'%3E%3Cpath d='M4.5 6.500l4 5 4-5z' fill='%23333'/%3E%3C/svg%3E"); }
+
+  [data-theme='linux'] ::-webkit-scrollbar { width: 16px; }
+  [data-theme='linux'] ::-webkit-scrollbar-track { background: #c9c9c6; box-shadow: inset 1px 0 #a3a3a0; }
+  [data-theme='linux'] ::-webkit-scrollbar-thumb:vertical {
+    border: 1px solid #4a76ae; border-radius: 3px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='9'%3E%3Cpath d='M0 1.500h8M0 4.500h8M0 7.500h8' stroke='%234a76ae'/%3E%3Cpath d='M0 2.500h8M0 5.500h8M0 8.500h8' stroke='%23fff'/%3E%3C/svg%3E") center no-repeat, linear-gradient(90deg, #a9c5e8, #7097cb);
+  }
+  [data-theme='linux'] ::-webkit-scrollbar-button { width: 16px; height: 16px; border-color: #8c8c89; background-color: #e9e9e7; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .7); }
+  [data-theme='linux'] ::-webkit-scrollbar-button:vertical:start:decrement { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17'%3E%3Cpath d='M4.5 10.5l4-5 4 5z' fill='%231a1a1a'/%3E%3C/svg%3E"); }
+  [data-theme='linux'] ::-webkit-scrollbar-button:vertical:end:increment { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17'%3E%3Cpath d='M4.5 6.500l4 5 4-5z' fill='%231a1a1a'/%3E%3C/svg%3E"); }
+}
+
+/* ══ Sizes ══ */
+
+/* These fonts are wider than Tahoma. */
+@media (min-width: 900px) {
+  [data-theme='mac'] .trust { width: 178px; }
+  [data-theme='linux'] .trust { width: 190px; }
+  [data-theme='linux'] .content { margin-right: 8px; }
+  [data-theme='linux'] .details-body { margin-inline: 0; }
+  [data-theme='linux'] .tabs { padding-inline: 0; }
+}
+
+@media (max-width: 899px) {
+  [data-theme] .toolbar button { padding-inline: 2px; font-size: 11.500px; }
+  [data-theme] .toolbar { gap: 2px; }
+  [data-theme='mac'] .toolbar { padding: 0; }
+  [data-theme='mac'] .toolbar .icon { width: 34px; height: 34px; }
+  [data-theme='mac'] .toolbar button > span { white-space: nowrap; }
+  [data-theme='mac'] .toolbar button { flex: 1 1 auto; }
+  [data-theme] .side-networks h2 { display: none; }
+  [data-theme]:not([data-theme='xp']) .side-box { background: #fff; border: 0; border-bottom: 1px solid var(--line); box-shadow: none; }
+  [data-theme] .side-networks ul { padding: 5px; border: 0; box-shadow: none; }
+  [data-theme] .details-body { height: auto; }
+  [data-theme='mac'] .tabs { margin-bottom: -13px; padding-block: 10px 0; }
+  [data-theme='mac'] .tabs [role='tab'] { min-height: 32px; }
+  [data-theme='mac'] .details-close { position: absolute; left: 10px; top: 8px; width: 26px; height: 26px; margin: 0; color: #4d0803; font-size: 17px; }
+  [data-theme='mac'] .wizard-page { margin: 10px; }
+  [data-theme='linux'] :is(.type-head, .list) { border-inline: 0; }
+  [data-theme='linux'] .details { background: var(--face); }
+  [data-theme='linux'] .details.open { border-top: 1px solid #6d6d6a; }
+  [data-theme='mac'] .supporters { margin-inline: 8px; }
+  [data-theme='mac'] .info-bar > button, [data-theme='linux'] .info-bar > button { width: 30px; height: 30px; font-size: 17px; line-height: 1; }
+}
