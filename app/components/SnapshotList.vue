@@ -41,9 +41,9 @@ const theme = useTheme()
     <button type="button" class="btn" @click="emit('guide')">How to use</button>
   </header>
 
-  <div class="list">
+  <div class="list" :class="{ 'no-seeds': type === 'utreexo' }">
     <div class="list-head" aria-hidden="true">
-      <span>Name</span><span>Network</span><span class="num">Size</span><span class="num">Seeds</span><span>Get it</span>
+      <span>Name</span><span>Network</span><span class="num">Size</span><span v-if="type !== 'utreexo'" class="num">Seeds</span><span>Get it</span>
     </div>
 
     <ul>
@@ -66,13 +66,11 @@ const theme = useTheme()
         </div>
         <div class="cell-net"><NetTag :network="s.network" /></div>
         <div class="cell-size num">{{ formatSize(s.size) }}</div>
-        <div class="cell-seeds num">
-          <template v-if="s.magnet">
-            <span v-if="seedsState === 'loading'" class="dim">...</span>
-            <span v-else-if="seeds[magnetParts(s.magnet).infoHash] == null" class="dim" title="No tracker answered">?</span>
-            <b v-else class="seeds">{{ seeds[magnetParts(s.magnet).infoHash] }}</b>
-            <span class="only-small">&nbsp;{{ seeds[magnetParts(s.magnet).infoHash] === 1 ? 'seed' : 'seeds' }}</span>
-          </template>
+        <div v-if="s.magnet" class="cell-seeds num">
+          <span v-if="seedsState === 'loading'" class="dim">...</span>
+          <span v-else-if="seeds[magnetParts(s.magnet).infoHash] == null" class="dim" title="No tracker answered">?</span>
+          <b v-else class="seeds">{{ seeds[magnetParts(s.magnet).infoHash] }}</b>
+          <span class="only-small">&nbsp;{{ seeds[magnetParts(s.magnet).infoHash] === 1 ? 'seed' : 'seeds' }}</span>
         </div>
         <div class="cell-get" @click.stop>
           <template v-if="s.magnet">
