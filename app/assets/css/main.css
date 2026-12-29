@@ -133,7 +133,8 @@ select { appearance: none; border: 1px solid #7f9db9; border-radius: 0; backgrou
 .supporters a:hover { color: #fff; }
 .marquee { flex: 1; min-width: 0; display: flex; overflow: hidden; }
 .marquee p { flex: none; min-width: 100%; padding-right: 80px; white-space: nowrap; animation: marquee 26s linear infinite; }
-.marquee:is(:hover, :focus-within) p { animation-play-state: paused; }
+/* Hover only: a clicked link keeps focus, and touch screens keep :hover after a tap. */
+@media (hover: hover) { .marquee:hover p { animation-play-state: paused; } }
 @keyframes marquee { to { transform: translateX(-100%); } }
 @media (prefers-reduced-motion: reduce) {
   .marquee p { animation: none; min-width: 0; flex: 1; padding: 0; white-space: normal; }
