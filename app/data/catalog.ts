@@ -15,6 +15,8 @@ export interface Snapshot {
   blockHash: string
   size?: number
   magnet?: string
+  /** Day the torrent was published here (YYYY-MM-DD). */
+  added?: string
   url?: string
   /** The UTREEXO1... string. */
   text?: string
@@ -38,7 +40,7 @@ export const snapshots: Snapshot[] = [
   ...assumeUtxoGroups.flatMap(g => g.entries.map((e): Snapshot => ({
     type: 'assumeutxo', network: g.network, name: e.file, note: '', since: e.since,
     height: e.height, heightDisplay: e.heightDisplay, blockUrl: e.blockUrl, blockHash: hashFromUrl(e.blockUrl),
-    size: e.size, magnet: e.magnet, url: e.url,
+    size: e.size, magnet: e.magnet, added: e.added, url: e.url,
     facts: [
       { label: 'Hash serialized', value: e.hashSerialized, mono: true },
       { label: 'Chain txs', value: e.chainTxs },
@@ -48,7 +50,7 @@ export const snapshots: Snapshot[] = [
   ...fastSyncGroups.flatMap(g => g.entries.map((e): Snapshot => ({
     type: 'fastsync', network: g.network, name: e.file, note: e.note,
     height: e.height, heightDisplay: e.heightDisplay, blockUrl: e.blockUrl, blockHash: hashFromUrl(e.blockUrl),
-    size: e.size, magnet: e.magnet, url: e.url,
+    size: e.size, magnet: e.magnet, added: e.added, url: e.url,
     facts: [
       { label: 'MuHash ends in', value: e.muhash.join(' '), mono: true },
       { label: 'TxOuts', value: e.txouts },

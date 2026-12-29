@@ -1,5 +1,5 @@
 <script setup lang="ts">
-defineProps<{ name: 'bitcoin' | 'assumeutxo' | 'fastsync' | 'utreexo' | 'folder' | 'shield-ok' | 'shield-warn' | 'help' | 'star' | 'magnet' }>()
+defineProps<{ name: 'bitcoin' | 'assumeutxo' | 'fastsync' | 'utreexo' | 'folder' | 'shield-ok' | 'shield-warn' | 'help' | 'rss' | 'star' | 'magnet' }>()
 
 const theme = useTheme()
 </script>
@@ -40,6 +40,12 @@ const theme = useTheme()
       <path d="M2 9q0-3 3-3h7l3 3h12q3 0 3 3v13q0 3-3 3H5q-3 0-3-3z" fill="#5d9ad6" stroke="#2d5f94" />
       <path d="M2 14h28v11q0 3-3 3H5q-3 0-3-3z" fill="#97c9f5" stroke="#2d5f94" />
       <path d="M3 15h26v4q-13 3-26 0z" fill="#fff" opacity=".5" />
+    </template>
+    <template v-else-if="name === 'rss'">
+      <rect x="3" y="3" width="26" height="26" rx="6" fill="#f58220" stroke="#a84e08" />
+      <path d="M8 15a9 9 0 0 1 9 9M8 8a16 16 0 0 1 16 16" fill="none" stroke="#fff" stroke-width="3.5" />
+      <circle cx="10" cy="22" r="2.500" fill="#fff" />
+      <path d="M4 9q0-5 5-5h14q5 0 5 5v5q-12 4-24 0z" fill="#fff" opacity=".35" />
     </template>
     <template v-else-if="name === 'help'">
       <circle cx="16" cy="16" r="13.500" fill="#e9edf2" stroke="#7d7d7d" />
@@ -90,6 +96,12 @@ const theme = useTheme()
       <path d="M4 27V6h9l2 3h12v18z" fill="#8f917f" stroke="#62645a" stroke-width="1.500" stroke-linejoin="round" />
       <path d="M4 12h24v15H4z" fill="#c9cbb9" stroke="#62645a" stroke-width="1.500" stroke-linejoin="round" />
       <path d="M5.500 13.500h21" stroke="#eceee0" stroke-width="1.500" />
+    </template>
+    <template v-else-if="name === 'rss'">
+      <rect x="3" y="3" width="26" height="26" rx="3" fill="#f57900" stroke="#8f3e00" stroke-width="1.500" />
+      <rect x="4.500" y="4.500" width="23" height="23" rx="2" fill="none" stroke="#fcaf3e" />
+      <path d="M8 15a9 9 0 0 1 9 9M8 8a16 16 0 0 1 16 16" fill="none" stroke="#fff" stroke-width="3.5" />
+      <circle cx="10" cy="22" r="2.500" fill="#fff" />
     </template>
     <template v-else-if="name === 'help'">
       <circle cx="16" cy="16" r="10" fill="none" stroke="#7a1010" stroke-width="9.500" />
@@ -153,6 +165,12 @@ const theme = useTheme()
       fill="#ffd23c" stroke="#8d6508"
     />
 
+    <template v-else-if="name === 'rss'">
+      <rect x="3" y="3" width="26" height="26" rx="2" fill="#f07818" stroke="#8a3c00" />
+      <path d="M4.500 27V4.500H27" fill="none" stroke="#ffc078" />
+      <path d="M8 15a9 9 0 0 1 9 9M8 8a16 16 0 0 1 16 16" fill="none" stroke="#fff" stroke-width="3.5" />
+      <circle cx="10" cy="22" r="2.500" fill="#fff" />
+    </template>
     <template v-else-if="name === 'help'">
       <circle cx="16" cy="16" r="13" fill="#2d6cdf" stroke="#163a80" />
       <path d="M11.500 12.500c0-6 9-6 9-.5 0 3.500-4.500 3.500-4.500 7" fill="none" stroke="#fff" stroke-width="3" />

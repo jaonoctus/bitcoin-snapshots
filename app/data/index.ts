@@ -2,6 +2,8 @@ export type Network = 'mainnet' | 'testnet4' | 'testnet3' | 'signet'
 
 export interface SnapshotEntry {
   file: string
+  /** Day the torrent was published here (YYYY-MM-DD). Dates the RSS item. */
+  added: string
   since: { label: string; url: string }
   height: number
   heightDisplay: string
@@ -19,6 +21,8 @@ export interface SnapshotEntry {
 
 export interface FastSyncEntry {
   file: string
+  /** Day the torrent was published here (YYYY-MM-DD). Dates the RSS item. */
+  added: string
   note: string
   height: number
   heightDisplay: string
@@ -56,6 +60,7 @@ export const assumeUtxoGroups: NetworkGroup<SnapshotEntry>[] = [
     entries: [
       {
         file: 'utxo-965000.dat',
+        added: '2026-12-28',
         size: 9468312119,
         since: { label: 'v32.0', url: 'https://github.com/bitcoin/bitcoin/blob/465dde277447e2f11e01bea09d2a094d7fb6ef45/src/kernel/chainparams.cpp#L214-L219' },
         height: 965000, heightDisplay: '965,000',
@@ -68,6 +73,7 @@ export const assumeUtxoGroups: NetworkGroup<SnapshotEntry>[] = [
       },
       {
         file: 'utxo-935000.dat',
+        added: '2026-03-19',
         size: 9387990306,
         since: { label: 'v31.0', url: 'https://github.com/bitcoin/bitcoin/blob/d3737769caac16570f3456fb437106a562fc8eef/src/kernel/chainparams.cpp#L185-L190' },
         height: 935000, heightDisplay: '935,000',
@@ -80,6 +86,7 @@ export const assumeUtxoGroups: NetworkGroup<SnapshotEntry>[] = [
       },
       {
         file: 'utxo-910000.dat',
+        added: '2025-10-29',
         size: 9637809744,
         since: { label: 'v30.0', url: 'https://github.com/bitcoin/bitcoin/blob/d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3/src/kernel/chainparams.cpp#L184-L189' },
         height: 910000, heightDisplay: '910,000',
@@ -92,6 +99,7 @@ export const assumeUtxoGroups: NetworkGroup<SnapshotEntry>[] = [
       },
       {
         file: 'utxo-880000.dat',
+        added: '2025-07-03',
         size: 10449923529,
         since: { label: 'v29.0', url: 'https://github.com/bitcoin/bitcoin/blob/d360a6ef565f7f387c01075c36f567d5bb362ebf/src/kernel/chainparams.cpp#L195-L200' },
         height: 880000, heightDisplay: '880,000',
@@ -104,6 +112,7 @@ export const assumeUtxoGroups: NetworkGroup<SnapshotEntry>[] = [
       },
       {
         file: 'utxo-840000.dat',
+        added: '2025-07-01',
         size: 9772098907,
         since: { label: 'v28.0', url: 'https://github.com/bitcoin/bitcoin/blob/e44d72b6480acb356f0a4793a76a5e2bc4e4118d/src/kernel/chainparams.cpp#L187-L192' },
         height: 840000, heightDisplay: '840,000',
@@ -121,6 +130,7 @@ export const assumeUtxoGroups: NetworkGroup<SnapshotEntry>[] = [
     entries: [
       {
         file: 'utxo-testnet4-150000.dat',
+        added: '2026-12-28',
         size: 869730622,
         since: { label: 'v32.0', url: 'https://github.com/bitcoin/bitcoin/blob/465dde277447e2f11e01bea09d2a094d7fb6ef45/src/kernel/chainparams.cpp#L435-L440' },
         height: 150000, heightDisplay: '150,000',
@@ -133,6 +143,7 @@ export const assumeUtxoGroups: NetworkGroup<SnapshotEntry>[] = [
       },
       {
         file: 'utxo-testnet4-120000.dat',
+        added: '2026-03-19',
         size: 850142614,
         since: { label: 'v31.0', url: 'https://github.com/bitcoin/bitcoin/blob/d3737769caac16570f3456fb437106a562fc8eef/src/kernel/chainparams.cpp#L407-L412' },
         height: 120000, heightDisplay: '120,000',
@@ -145,6 +156,7 @@ export const assumeUtxoGroups: NetworkGroup<SnapshotEntry>[] = [
       },
       {
         file: 'utxo-testnet4-90000.dat',
+        added: '2026-03-08',
         size: 785253704,
         since: { label: 'v30.0', url: 'https://github.com/bitcoin/bitcoin/blob/d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3/src/kernel/chainparams.cpp#L382-L387' },
         height: 90000, heightDisplay: '90,000',
@@ -162,6 +174,7 @@ export const assumeUtxoGroups: NetworkGroup<SnapshotEntry>[] = [
     entries: [
       {
         file: 'utxo-testnet3-5125000.dat',
+        added: '2026-12-28',
         size: 13932901311,
         since: { label: 'v32.0', url: 'https://github.com/bitcoin/bitcoin/blob/465dde277447e2f11e01bea09d2a094d7fb6ef45/src/kernel/chainparams.cpp#L322-L327' },
         height: 5125000, heightDisplay: '5,125,000',
@@ -174,6 +187,7 @@ export const assumeUtxoGroups: NetworkGroup<SnapshotEntry>[] = [
       },
       {
         file: 'utxo-testnet-4840000.dat',
+        added: '2026-03-19',
         size: 13877497766,
         since: { label: 'v31.0', url: 'https://github.com/bitcoin/bitcoin/blob/d3737769caac16570f3456fb437106a562fc8eef/src/kernel/chainparams.cpp#L294-L299' },
         height: 4840000, heightDisplay: '4,840,000',
@@ -186,6 +200,7 @@ export const assumeUtxoGroups: NetworkGroup<SnapshotEntry>[] = [
       },
       {
         file: 'utxo-testnet-2500000.dat',
+        added: '2026-03-08',
         size: 1245790499,
         since: { label: 'v26.0', url: 'https://github.com/bitcoin/bitcoin/blob/44d8b13c81e5276eb610c99f227a4d090cc532f6/src/kernel/chainparams.cpp#L270-L275' },
         height: 2500000, heightDisplay: '2,500,000',
@@ -203,6 +218,7 @@ export const assumeUtxoGroups: NetworkGroup<SnapshotEntry>[] = [
     entries: [
       {
         file: 'utxo-signet-320000.dat',
+        added: '2026-12-28',
         size: 3273449689,
         since: { label: 'v32.0', url: 'https://github.com/bitcoin/bitcoin/blob/465dde277447e2f11e01bea09d2a094d7fb6ef45/src/kernel/chainparams.cpp#L556-L561' },
         height: 320000, heightDisplay: '320,000',
@@ -215,6 +231,7 @@ export const assumeUtxoGroups: NetworkGroup<SnapshotEntry>[] = [
       },
       {
         file: 'utxo-signet-290000.dat',
+        added: '2026-03-19',
         size: 2681957895,
         since: { label: 'v31.0', url: 'https://github.com/bitcoin/bitcoin/blob/d3737769caac16570f3456fb437106a562fc8eef/src/kernel/chainparams.cpp#L528-L533' },
         height: 290000, heightDisplay: '290,000',
@@ -227,6 +244,7 @@ export const assumeUtxoGroups: NetworkGroup<SnapshotEntry>[] = [
       },
       {
         file: 'utxo-signet-160000.dat',
+        added: '2026-03-08',
         size: 87828915,
         since: { label: 'v26.0', url: 'https://github.com/bitcoin/bitcoin/blob/44d8b13c81e5276eb610c99f227a4d090cc532f6/src/kernel/chainparams.cpp#L379-L384' },
         height: 160000, heightDisplay: '160,000',
@@ -247,6 +265,7 @@ export const fastSyncGroups: NetworkGroup<FastSyncEntry>[] = [
     entries: [
       {
         file: 'utxo-snapshot-bitcoin-mainnet-981000',
+        added: '2026-12-28',
         size: 12030555788,
         note: 'pruned',
         height: 981000, heightDisplay: '981,000',
@@ -264,6 +283,7 @@ export const fastSyncGroups: NetworkGroup<FastSyncEntry>[] = [
     entries: [
       {
         file: 'utxo-snapshot-bitcoin-testnet4-168000',
+        added: '2026-12-28',
         size: 10654910818,
         note: 'full, txindex, coinstatsindex, blockfilterindex',
         height: 168000, heightDisplay: '168,000',
@@ -281,6 +301,7 @@ export const fastSyncGroups: NetworkGroup<FastSyncEntry>[] = [
     entries: [
       {
         file: 'utxo-snapshot-bitcoin-testnet3-5418000',
+        added: '2026-12-28',
         size: 10367803790,
         note: 'pruned',
         height: 5418000, heightDisplay: '5,418,000',
@@ -298,6 +319,7 @@ export const fastSyncGroups: NetworkGroup<FastSyncEntry>[] = [
     entries: [
       {
         file: 'utxo-snapshot-bitcoin-signet-336000',
+        added: '2026-12-28',
         size: 18775705123,
         note: 'full, txindex, coinstatsindex, blockfilterindex',
         height: 336000, heightDisplay: '336,000',

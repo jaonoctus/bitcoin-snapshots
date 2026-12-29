@@ -157,6 +157,10 @@ const torrents: GuideStep[] = [
     title: 'Why seed?',
     body: '<p>Seeding means sharing the pieces you already have. With no seeders, the file is gone.</p><p>Please leave your client open after the download finishes.</p>',
   },
+  {
+    title: 'Follow new snapshots',
+    body: '<p>Every torrent here is also in an RSS feed. Add this address to the RSS section of your torrent client, and new snapshots show up there on their own:</p><p><a href="/rss.xml" target="_blank">https://bitcoin-snapshots.jaonoctus.dev/rss.xml</a></p><p>The files are large. If you turn on automatic downloads, add a filter first. Each title ends with its type and network, such as <code>[Assume UTXO, mainnet]</code>.</p>',
+  },
 ]
 
 const filetypes: GuideStep[] = [

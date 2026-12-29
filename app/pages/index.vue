@@ -22,6 +22,7 @@ useHead({
   ],
   link: [
     { rel: 'canonical', href: 'https://bitcoin-snapshots.jaonoctus.dev/' },
+    { rel: 'alternate', type: 'application/rss+xml', title: 'Bitcoin Snapshots torrents', href: '/rss.xml' },
   ],
 })
 
@@ -79,7 +80,6 @@ const totalSeeds = computed(() => visible.value.reduce((sum, s) => sum + (s.magn
 const guide = shallowRef<{ id: GuideId; snapshot?: Snapshot } | null>(null)
 const qr = shallowRef<Snapshot | null>(null)
 const helpOpen = ref(false)
-const donateOpen = ref(true)
 
 function openGuide(id: GuideId) {
   const snapshot = selected.value?.type === id
@@ -97,11 +97,14 @@ function openGuide(id: GuideId) {
         <h1>Bitcoin Snapshots</h1>
       </div>
 
-      <nav class="toolbar" aria-label="Snapshot types and help">
+      <nav class="toolbar" aria-label="Snapshot types, RSS feed and help">
         <button v-for="t in typeKeys" :key="t" type="button" :aria-pressed="type === t" @click="browse(t, network)">
           <ThemeIcon :name="t" /><span>{{ types[t].label }} <small>{{ filter(t, network).length }}</small></span>
         </button>
-        <button type="button" class="toolbar-help" aria-haspopup="dialog" @click="helpOpen = true">
+        <a class="toolbar-end" href="/rss.xml" target="_blank" title="RSS feed: add this link to your torrent app to get new snapshots">
+          <ThemeIcon name="rss" /><span>RSS</span>
+        </a>
+        <button type="button" aria-haspopup="dialog" @click="helpOpen = true">
           <ThemeIcon name="help" /><span>Help</span>
         </button>
       </nav>
@@ -115,14 +118,13 @@ function openGuide(id: GuideId) {
         </div>
       </div>
 
-      <aside v-if="donateOpen" class="info-bar" aria-label="Support this project">
+      <aside class="info-bar" aria-label="Support this project">
         <ThemeIcon name="shield-warn" />
         <p>
           <b>I personally pay $12/month to keep these snapshots free.</b>
           Even $1 counts:
           ⚡ <a href="lightning:snapshots@ln.jaonoctus.dev">snapshots@ln.jaonoctus.dev</a>
         </p>
-        <button type="button" aria-label="Dismiss" @click="donateOpen = false">×</button>
       </aside>
 
       <section class="supporters" aria-labelledby="supporters-title">
@@ -189,7 +191,6 @@ function openGuide(id: GuideId) {
       <footer class="status">
         <span>{{ visible.length }} {{ visible.length === 1 ? 'snapshot' : 'snapshots' }}</span>
         <span v-if="type !== 'utreexo' && seedsState === 'ready'">{{ totalSeeds }} {{ totalSeeds === 1 ? 'seed' : 'seeds' }}</span>
-        <span v-if="!donateOpen">⚡ <a href="lightning:snapshots@ln.jaonoctus.dev">snapshots@ln.jaonoctus.dev</a></span>
         <label class="theme">
           Theme
           <select v-model="theme">
