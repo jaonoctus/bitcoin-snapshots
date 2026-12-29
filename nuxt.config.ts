@@ -14,6 +14,11 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'en' },
       charset: 'utf-8',
       viewport: 'width=device-width, initial-scale=1',
+      // Keep the themes' own colours: no automatic dark mode from the browser or Dark Reader.
+      meta: [
+        { name: 'color-scheme', content: 'only light' },
+        { name: 'darkreader-lock', content: 'true' },
+      ],
     },
   },
 })
