@@ -2,6 +2,7 @@ export const themes = {
   xp: { label: 'Windows XP', root: 'C:\\Snapshots', separator: '\\', back: '< Back', next: 'Next >', finish: 'Finish', help: 'Help and Support Center' },
   mac: { label: 'Mac OS X', root: 'Macintosh HD ▸ Snapshots', separator: ' ▸ ', back: 'Go Back', next: 'Continue', finish: 'Done', help: 'Help Viewer' },
   linux: { label: 'Linux (GNOME 2)', root: '~/Snapshots', separator: '', back: 'Back', next: 'Forward', finish: 'Close', help: 'Help Browser' },
+  claude: { label: 'Claude Code', root: '~/snapshots', separator: '/', back: 'Back', next: 'Next', finish: 'Done', help: 'Help' },
 }
 
 export type Theme = keyof typeof themes

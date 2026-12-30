@@ -90,7 +90,15 @@ function openGuide(id: GuideId) {
 </script>
 
 <template>
-  <div class="desktop">
+  <ChatTerminal
+    v-if="theme === 'claude'"
+    :type="type"
+    :network="network"
+    :seeds="seeds"
+    :seeds-state="seedsState"
+    @browse="browse"
+  />
+  <div v-else class="desktop">
     <main class="window app">
       <div class="title-bar">
         <ThemeIcon name="bitcoin" />
@@ -120,26 +128,15 @@ function openGuide(id: GuideId) {
 
       <aside class="info-bar" aria-label="Support this project">
         <ThemeIcon name="shield-warn" />
-        <p>
-          <b>I personally pay $12/month to keep these snapshots free.</b>
-          Even $1 counts:
-          ⚡ <a href="lightning:snapshots@ln.jaonoctus.dev">snapshots@ln.jaonoctus.dev</a>
-        </p>
+        <DonateText />
       </aside>
 
       <section class="supporters" aria-labelledby="supporters-title">
         <ThemeIcon name="star" />
         <h2 id="supporters-title">Supporters</h2>
         <div class="marquee">
-          <!-- Two copies make the loop seamless. The second is hidden from screen readers and the tab order. -->
-          <p v-for="n in 2" :key="n" :aria-hidden="n === 2 || undefined">
-            Shout out to
-            <a href="https://x.com/rusty_twit" target="_blank" rel="noopener noreferrer" :tabindex="n === 2 ? -1 : undefined">Rusty Russell</a>
-            and
-            <a href="https://x.com/evankaloudis" target="_blank" rel="noopener noreferrer" :tabindex="n === 2 ? -1 : undefined">Evan Kaloudis</a>
-            for donating and keeping this project running in previous years.
-            <b>Are you seeding? Thank you too!</b>
-          </p>
+          <!-- Two copies make the loop seamless. -->
+          <SupportersText v-for="n in 2" :key="n" :copy="n === 2" />
         </div>
       </section>
 
