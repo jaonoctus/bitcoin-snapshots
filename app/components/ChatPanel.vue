@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { magnetParts } from '~/data/catalog'
+import { magnetParts, type Snapshot } from '~/data/catalog'
 import { commands, type Panel } from '~/data/chat'
 import { guideAbout, guideSteps, guideTitles, type GuideId } from '~/data/guides'
 
 /** Takes the place of the prompt, like /help in Claude Code. Works with the keyboard alone, and every key has a button. */
 const props = defineProps<{ panel: Panel; nested?: boolean }>()
-const emit = defineEmits<{ close: []; run: [command: string]; guide: [id: GuideId] }>()
+const emit = defineEmits<{ close: []; run: [command: string]; guide: [id: GuideId, snapshot?: Snapshot] }>()
 
 const { copied, copy } = useCopy()
 
@@ -102,7 +102,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     <div ref="body" class="chat-panel-body" :role="tabs.length > 1 ? 'tabpanel' : undefined">
       <template v-if="panel.kind === 'help'">
         <div v-if="tab === 'general'" class="chat-html">
-          <p>Browse the snapshots with slash commands, then use the buttons under each one to get it, see its details or learn how to use it.</p>
+          <p>Browse the snapshots with slash commands, then use the buttons next to each one to get it. Click its name to see the details.</p>
           <p>You can also ask in plain words, like "How do I use FastSync?". There is no AI here, only a page that looks like a chat.</p>
           <p><b>Shortcuts</b></p>
           <dl class="chat-facts">
@@ -159,7 +159,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       <span v-if="hasItems" class="chat-keyboard">Enter to select</span>
       <button v-else-if="copyable" type="button" tabindex="-1" @click="copy(copyable.text, copyable.text)"><template v-if="copied === copyable.text">Copied!</template><template v-else><span class="chat-keyboard">Enter to </span>{{ copyable.label }}</template></button>
       <span v-if="tabs.length > 1"><button type="button" tabindex="-1" aria-label="Previous" @click="turn(-1)">←</button>/<button type="button" tabindex="-1" aria-label="Next" @click="turn(1)">→</button> to switch</span>
-      <button type="button" @click="emit('close')">Esc to {{ nested ? 'go back' : 'close' }}</button>
+      <button v-if="panel.kind === 'details'" type="button" @click="emit('guide', panel.snapshot.type, panel.snapshot)">how to use</button>
+      <button type="button" @click="emit('close')"><span class="chat-keyboard">Esc to </span>{{ nested ? 'go back' : 'close' }}</button>
     </footer>
   </section>
 </template>

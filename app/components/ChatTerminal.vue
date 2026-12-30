@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Network } from '~/data/index'
-import type { SnapshotType } from '~/data/catalog'
+import type { Snapshot, SnapshotType } from '~/data/catalog'
+import type { GuideId } from '~/data/guides'
 import { answer, commands, guideFor, suggest, type Panel, type Reply } from '~/data/chat'
 
 const props = defineProps<{
@@ -41,7 +42,7 @@ async function say(prompt: string, reply: Reply) {
 
 // ── Panels: help, guides and details ─────────────────────────────────────────
 
-// The last one is showing. A guide opened from the help goes back to it.
+// The last one is showing. A guide opened from another panel goes back to it.
 const panels = shallowRef<Panel[]>([])
 const panel = computed(() => panels.value.at(-1))
 let asked = '' // what was typed to open the panel, if anything
@@ -53,6 +54,13 @@ async function open(p: Panel, prompt = '') {
   panels.value = [p]
   await nextTick()
   opener?.scrollIntoView({ block: 'nearest' }) // the panel is taller than the prompt
+}
+
+/** From the help or from the details of a snapshot. Closing the guide goes back there. */
+function openGuide(id: GuideId, snapshot?: Snapshot) {
+  panels.value = snapshot
+    ? [{ kind: 'details', snapshot }, { kind: 'howto', id, snapshot }]
+    : [{ kind: 'help', tab: 'guides' }, guideFor(id, props.network)]
 }
 
 async function close() {
@@ -154,6 +162,8 @@ function complete(event: KeyboardEvent) {
       </div>
     </div>
 
+    <ChatSpinner v-if="type !== 'utreexo' && seedsState === 'loading'" label="Asking trackers for seeds" />
+
     <div v-if="panel" class="chat-bottom">
       <ChatPanel
         :key="panels.length"
@@ -161,7 +171,7 @@ function complete(event: KeyboardEvent) {
         :nested="panels.length > 1"
         @close="close"
         @run="run"
-        @guide="id => panels = [{ kind: 'help', tab: 'guides' }, guideFor(id, network)]"
+        @guide="openGuide"
       />
     </div>
 
@@ -207,7 +217,6 @@ function complete(event: KeyboardEvent) {
         <nav aria-label="Commands">
           <button v-for="c in commands" :key="c.name" type="button" @click="run(`/${c.name}`)">/{{ c.name }}</button>
         </nav>
-        <a href="/rss.xml" target="_blank" title="RSS feed: add this link to your torrent app to get new snapshots">rss</a>
         <label>Theme
           <select v-model="theme">
             <option v-for="(t, id) in themes" :key="id" :value="id">{{ t.label }}</option>

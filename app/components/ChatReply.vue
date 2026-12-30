@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { formatSize, magnetParts, snapshots, types, type Snapshot } from '~/data/catalog'
-import type { Panel, Reply } from '~/data/chat'
+import { guideFor, type Panel, type Reply } from '~/data/chat'
 
 const props = defineProps<{
   reply: Reply
@@ -18,9 +18,8 @@ const items = computed(() => {
 })
 
 function seedsLabel(s: Snapshot) {
-  const n = props.seeds[magnetParts(s.magnet!).infoHash]
-  if (n == null) return 'seeds unknown'
-  return `${n} ${n === 1 ? 'seed' : 'seeds'}`
+  if (props.seedsState === 'loading') return '...'
+  return props.seeds[magnetParts(s.magnet!).infoHash] ?? '?'
 }
 </script>
 
@@ -31,40 +30,55 @@ function seedsLabel(s: Snapshot) {
         <h2>{{ types[reply.type].label }} <small>{{ types[reply.type].kind }}</small></h2>
         <p :class="types[reply.type].safe ? 'chat-ok' : 'chat-warn'">{{ types[reply.type].trust }}</p>
         <TypeAbout :type="reply.type" />
+        <p class="chat-actions"><button type="button" @click="emit('open', guideFor(reply.type, reply.network))">how to use</button></p>
       </div>
       <div class="chat-tool">
         <p><b>List</b>({{ reply.type }}{{ reply.network ? `, ${reply.network}` : '' }})</p>
         <div class="chat-out">
           <p v-if="!items.length">No snapshots here. <button type="button" @click="emit('run', `/${reply.type}`)">/{{ reply.type }}</button> shows all networks.</p>
-          <p v-else>
-            Found {{ items.length }} {{ items.length === 1 ? 'snapshot' : 'snapshots' }}
-            <span v-if="reply.type !== 'utreexo' && seedsState === 'loading'" class="chat-wait">Asking trackers for seeds...</span>
-          </p>
-          <ul class="chat-files">
-            <li v-for="s in items" :key="s.name">
-              <h3>{{ s.name }}</h3>
-              <p class="chat-dim">
-                <span class="chat-net" :class="s.network">{{ s.network }}</span>
-                · {{ formatSize(s.size) }}
-                <template v-if="s.magnet && seedsState !== 'loading'"> · {{ seedsLabel(s) }}</template>
-                <template v-if="s.since"> · since <a :href="s.since.url" rel="nofollow noopener" target="_blank">{{ s.since.label }}</a></template>
-                <template v-else-if="s.note"> · {{ s.note }}</template>
-              </p>
-              <p class="chat-actions">
-                <template v-if="s.magnet">
-                  <a class="main" :href="s.magnet" :aria-label="`Magnet link for ${s.name}`">magnet</a>
-                  <button type="button" :aria-label="`Copy magnet link for ${s.name}`" @click="copy(s.name, s.magnet)">{{ copied === s.name ? 'copied!' : 'copy magnet' }}</button>
-                  <a :href="s.url" target="_blank" rel="noopener" :aria-label="`Direct download of ${s.name}`">direct</a>
-                </template>
-                <template v-else>
-                  <button type="button" class="main" :aria-label="`Copy ${s.name}`" @click="copy(s.name, s.text!)">{{ copied === s.name ? 'copied!' : 'copy' }}</button>
-                  <button type="button" :aria-label="`QR code for ${s.name}`" @click="emit('open', { kind: 'details', snapshot: s, tab: 'qr code' })">qr code</button>
-                </template>
-                <button type="button" :aria-label="`Details of ${s.name}`" @click="emit('open', { kind: 'details', snapshot: s })">details</button>
-                <button type="button" :aria-label="`How to use ${s.name}`" @click="emit('open', { kind: 'howto', id: s.type, snapshot: s })">how to use</button>
-              </p>
-            </li>
-          </ul>
+          <p v-else>Found {{ items.length }} {{ items.length === 1 ? 'snapshot' : 'snapshots' }}</p>
+          <!-- A table where it fits, and a list on small screens. The roles keep it a table for screen readers in both. -->
+          <table v-if="items.length" class="chat-files" role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader">Name</th>
+                <th role="columnheader">Network</th>
+                <th role="columnheader">Size</th>
+                <th v-if="reply.type !== 'utreexo'" role="columnheader">Seeds</th>
+                <th v-if="reply.type === 'assumeutxo'" role="columnheader">Since</th>
+                <th role="columnheader">Get it</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr v-for="s in items" :key="s.name" role="row">
+                <th scope="row" role="rowheader"><button type="button" class="chat-name" title="Show details" @click="emit('open', { kind: 'details', snapshot: s })">{{ s.name }}</button><p v-if="!s.since && s.note" class="chat-note">{{ s.note }}</p></th>
+                <td role="cell" class="chat-net" :class="s.network">{{ s.network }}</td>
+                <td role="cell" class="chat-nowrap">{{ formatSize(s.size) }}</td>
+                <td v-if="reply.type !== 'utreexo'" role="cell" class="chat-nowrap">{{ seedsLabel(s) }}<span class="chat-narrow">{{ seedsLabel(s) === 1 ? ' seed' : ' seeds' }}</span></td>
+                <td v-if="reply.type === 'assumeutxo'" role="cell">
+                  <template v-if="s.since"><span class="chat-narrow">since </span><a :href="s.since.url" rel="nofollow noopener" target="_blank">{{ s.since.label }}</a></template>
+                </td>
+                <td role="cell" class="chat-get">
+                  <div class="chat-actions">
+                    <template v-if="s.magnet">
+                      <a
+                        class="main"
+                        :href="s.magnet"
+                        :aria-label="`Magnet link for ${s.name}`"
+                        title="Click to open in your torrent app. Right-click to copy the link."
+                        @contextmenu.prevent="copy(s.name, s.magnet)"
+                      >{{ copied === s.name ? 'copied!' : 'magnet' }}</a>
+                      <a :href="s.url" target="_blank" rel="noopener" :aria-label="`Direct download of ${s.name}`">direct</a>
+                    </template>
+                    <template v-else>
+                      <button type="button" class="main" :aria-label="`Copy ${s.name}`" @click="copy(s.name, s.text!)">{{ copied === s.name ? 'copied!' : 'copy' }}</button>
+                      <button type="button" :aria-label="`QR code for ${s.name}`" @click="emit('open', { kind: 'details', snapshot: s, tab: 'qr code' })">qr code</button>
+                    </template>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </template>

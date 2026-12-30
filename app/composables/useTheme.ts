@@ -15,19 +15,25 @@ function guessTheme(userAgent = ''): Theme {
   return 'xp'
 }
 
+const known = (value: unknown) => typeof value === 'string' && Object.hasOwn(themes, value) ? value as Theme : null
+
 /**
- * The first visit follows the visitor's system. A theme they pick is kept in a cookie and always wins.
- * Both are read on the server, so the page already arrives in the right theme.
+ * The first visit follows the visitor's system. A theme they pick is kept in a cookie and in the URL.
+ * One in the URL wins, so a shared link looks the same for everyone, but it does not replace their saved theme.
+ * All are read on the server, so the page already arrives in the right theme.
  */
 export function useTheme() {
   const cookie = useCookie<string | undefined>('theme', { maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const headers = useRequestHeaders(['user-agent'])
-  const theme = useState<Theme>('theme', () => {
-    const saved = cookie.value
-    return saved && Object.hasOwn(themes, saved) ? saved as Theme : guessTheme(headers['user-agent'])
-  })
+  const route = useRoute()
+  const router = useRouter()
+  const theme = useState<Theme>('theme', () => known(route.query.theme) ?? known(cookie.value) ?? guessTheme(headers['user-agent']))
   return computed<Theme>({
     get: () => theme.value,
-    set: (value) => { theme.value = value; cookie.value = value },
+    set: (value) => {
+      theme.value = value
+      cookie.value = value
+      router.replace({ query: { ...route.query, theme: value } })
+    },
   })
 }

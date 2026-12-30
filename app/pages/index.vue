@@ -41,7 +41,7 @@ const visible = computed(() => filter(type.value, network.value))
 function browse(t: SnapshotType, n: Network | null) {
   // Not every type has every network, so never open an empty folder.
   const net = n && filter(t, n).length ? n : null
-  router.replace({ query: { type: t === defaultType ? undefined : t, network: net ?? undefined } })
+  router.replace({ query: { type: t === defaultType ? undefined : t, network: net ?? undefined, theme: route.query.theme } })
 }
 
 // ── Selection ────────────────────────────────────────────────────────────────

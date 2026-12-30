@@ -20,7 +20,7 @@
 
 .chat { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
 .chat-scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable both-edges; scroll-padding-top: 12px; }
-.chat-welcome, .chat-entry, .chat-bottom { width: 100%; max-width: 1000px; margin-inline: auto; padding-inline: 20px; }
+.chat-welcome, .chat-entry, .chat-spinner, .chat-bottom { width: 100%; max-width: 1000px; margin-inline: auto; padding-inline: 20px; }
 
 .chat h1, .chat h2, .chat h3 { font: bold 1em/1.55 var(--font); overflow-wrap: anywhere; }
 .chat h2 small { font-size: 1em; font-weight: normal; color: var(--dim); }
@@ -47,15 +47,19 @@
 .chat-tool::before { color: #7fc46b; }
 .chat-out { position: relative; margin-top: 2px; padding-left: 24px; }
 .chat-out::before { content: '⎿'; position: absolute; left: 2px; color: var(--dim); }
-.chat-wait { color: var(--accent); }
 
 .chat-reply button, .chat-status button { padding: 0; border: 0; background: none; color: var(--link); text-align: left; overflow-wrap: anywhere; }
 .chat-reply button:hover, .chat-status button:hover { color: #fff; text-decoration: underline; }
 
-/* Like a list in one of Claude's answers: a dash and a bold name, with the details one level in */
-.chat-files { margin-top: 4px; }
-.chat-files :is(li, li > p) { position: relative; padding-left: 2ch; }
-.chat-files :is(li, li > p)::before { content: '-'; position: absolute; left: 0; color: var(--dim); }
+/* Bordered like the tables in Claude's answers */
+.chat-files { margin-top: 8px; border-collapse: collapse; }
+.chat-files :is(th, td) { padding: 3px 1ch; border: 1px solid var(--line); text-align: center; vertical-align: middle; }
+.chat-files :is(th, td):first-child { text-align: left; }
+.chat-files [role='rowheader'], .chat-nowrap { white-space: nowrap; }
+.chat-files .chat-actions { flex-wrap: nowrap; justify-content: center; min-width: 21ch; } /* room for "copied!", so the columns stay put */
+.chat-note { color: var(--dim); font-weight: normal; white-space: normal; }
+.chat-reply .chat-name { color: inherit; font-weight: bold; text-decoration: underline dotted var(--dim); text-underline-offset: 3px; }
+.chat-narrow { display: none; }
 .chat-net { font-weight: bold; }
 .chat-net.mainnet { color: #f7931a; }
 .chat-net.testnet4 { color: #35c4e8; }
@@ -112,7 +116,9 @@
 .chat-cmd span { color: var(--dim); user-select: none; }
 .chat-copy { position: relative; cursor: pointer; }
 .chat-copy:hover { color: #fff; }
-.chat-copy:hover::after, .chat-copy.copied::after { content: 'click to copy'; position: absolute; top: 0; right: 0; padding: 6px 10px; background: var(--raised); color: var(--dim); }
+.chat-copy::after { position: absolute; top: 0; right: 0; padding: 6px 10px; background: var(--raised); color: var(--dim); }
+/* Touch screens keep :hover after a tap, which would leave the hint over the command. */
+@media (hover: hover) { .chat-copy:hover::after { content: 'click to copy'; } }
 .chat-copy.copied::after { content: 'Copied!'; color: #7fc46b; }
 .chat-html pre + p { margin-top: 8px; }
 .chat-keys { display: flex; flex-wrap: wrap; flex: none; color: var(--dim); font-size: 13px; font-style: italic; }
@@ -126,6 +132,8 @@
 
 /* ── Prompt ── */
 
+.chat-spinner { flex: none; padding-block: 6px; color: var(--accent); }
+.chat-spinner-icon { display: inline-block; width: 2ch; }
 .chat-bottom { position: relative; flex: none; padding-block: 4px 10px; }
 .chat-input { display: flex; gap: 10px; padding: 8px 2px; border-block: 1px solid var(--line); }
 .chat-input:focus-within { border-color: var(--dim); }
@@ -145,10 +153,27 @@
 .chat-status select { padding: 1px 22px 1px 6px; border: 1px solid var(--line); border-radius: 3px; background: var(--raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M1 1l3.5 3.5L8 1' fill='none' stroke='%23a09c92' stroke-width='1.5'/%3E%3C/svg%3E") right 7px center no-repeat; color: var(--text); }
 [data-theme='claude'] ::picker(select) { border-color: var(--line); background: var(--raised); color: var(--text); }
 
+/* ── Small screens: the snapshot table turns into a list, a dash and a bold name with the details one level in ── */
+
+@media (max-width: 1040px) {
+  .chat-files, .chat-files tbody, .chat-files tr { display: block; }
+  .chat-files thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .chat-files tbody tr { padding-left: 4ch; color: var(--dim); }
+  .chat-files :is(th, td) { display: inline; padding: 0; border: 0; text-align: left; vertical-align: baseline; }
+  .chat-files [role='rowheader'] { display: block; margin-left: -2ch; color: var(--text); white-space: normal; }
+  .chat-files .chat-get { display: block; }
+  .chat-files .chat-actions { position: relative; flex-wrap: wrap; justify-content: start; min-width: 0; }
+  .chat-files :is([role='rowheader'], .chat-net, .chat-actions)::before { content: '-'; display: inline-block; width: 2ch; margin-left: -2ch; color: var(--dim); font-weight: normal; }
+  .chat-files [role='rowheader']::before, .chat-files .chat-name { vertical-align: top; } /* the dash goes with the first line of a long name */
+  .chat-files .chat-actions::before { position: absolute; }
+  .chat-files td:not(.chat-net, .chat-get, :empty)::before { content: ' · '; }
+  .chat-narrow { display: inline; }
+}
+
 /* ── Phone ── */
 
 @media (max-width: 640px) {
-  .chat-welcome, .chat-entry, .chat-bottom { padding-inline: 12px; }
+  .chat-welcome, .chat-entry, .chat-spinner, .chat-bottom { padding-inline: 12px; }
   .chat-welcome { width: auto; margin: 12px; align-items: flex-start; }
   .chat-welcome img { width: 72px; }
   .chat-input input { font-size: 16px; } /* smaller text makes iOS zoom in */
@@ -161,8 +186,7 @@
   .chat-panel [role='tab'], .chat-keys button { padding-block: 6px; }
   .chat-suggestions li { grid-template-columns: 1fr; gap: 0; padding-block: 6px; }
   .chat .chat-actions { gap: 0 14px; }
-  .chat .chat-actions :is(a, button), .chat-status button { padding-block: 6px; }
-  .chat-files .chat-actions::before { top: 6px; }
+  .chat .chat-actions :is(a, button), .chat-status button, .chat-files .chat-actions::before { padding-block: 6px; }
 }
 
 /* ── Scrollbars: a thin plain thumb, no arrows ── */

@@ -16,13 +16,14 @@ export type Panel = { tab?: string } & (
   | { kind: 'details'; snapshot: Snapshot }
 )
 
-/** Slash commands move between the snapshot lists, clear the conversation or show the help. Actions on one snapshot are buttons next to it. */
+/** Slash commands move between the snapshot lists, show the RSS feed, clear the conversation or show the help. Actions on one snapshot are buttons next to it. */
 export const commands: { name: string; about: string; args?: string[] }[] = [
   ...typeKeys.map(t => ({
     name: t,
     about: `List ${types[t].label} snapshots (${types[t].kind})`,
     args: networks.filter(n => snapshots.some(s => s.type === t && s.network === n)),
   })),
+  { name: 'rss', about: 'Get new snapshots in your torrent app' },
   { name: 'clear', about: 'Clear the conversation' },
   { name: 'help', about: 'Show commands and guides' },
 ]
@@ -53,6 +54,7 @@ export function answer(input: string, network: Network | null): Reply | Panel | 
     const [name, arg, ...rest] = text.slice(1).split(/\s+/)
     if (name === 'help') return { kind: 'help' }
     if (name === 'clear') return { kind: 'clear' }
+    if (name === 'rss') return { kind: 'rss' }
     const type = typeKeys.find(t => t === name)
     const net = networks.find(n => n === arg) ?? null
     return type && !rest.length && (!arg || net) ? { kind: 'list', type, network: net } : unknown
